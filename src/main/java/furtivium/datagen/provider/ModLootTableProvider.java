@@ -33,7 +33,6 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addPottedPlantDrops(ModBlocks.POTTED_SCULK_ROOTS);
         addDropWithSilkTouch(ModBlocks.SCULK_FLAT_CAP_MUSHROOM);
         addDropWithSilkTouch(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_BLOCK);
-        addDropWithSilkTouch(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_STEM);
         addPottedPlantDrops(ModBlocks.POTTED_SCULK_FLAT_CAP_MUSHROOM);
         addDropWithSilkTouch(ModBlocks.SCULK_FAKE_EYE_FLOWER_MUSHROOM);
         addPottedPlantDrops(ModBlocks.POTTED_SCULK_FAKE_EYE_FLOWER_MUSHROOM);
@@ -45,21 +44,12 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addPottedPlantDrops(ModBlocks.POTTED_SCULK_FAT_CAP);
         addDropWithSilkTouch(ModBlocks.SCULK_APPLES_EYE_MUSHROOM);
         addPottedPlantDrops(ModBlocks.POTTED_SCULK_APPLES_EYE_MUSHROOM);
+        addDropWithSilkTouch(ModBlocks.SPINNING_SCULK_SPOREPUFF);
+        addPottedPlantDrops(ModBlocks.POTTED_SPINNING_SCULK_SPOREPUFF);
 
         addDropWithSilkTouch(ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER);
         addDropWithSilkTouch(ModBlocks.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER);
         addDropWithSilkTouch(ModBlocks.LARGE_SCULK_SPORE_SHROOM_CLUSTER);
-
-        this.addDrop
-                (ModBlocks.SCULK_APPLES_EYE_MUSHROOM,
-                        (block) -> (LootTable.Builder)this.applyExplosionDecay
-                                (block, LootTable.builder()
-                                        .pool(LootPool.builder().conditionally(BlockStatePropertyLootCondition.builder
-                                                (ModBlocks.SCULK_APPLES_EYE_MUSHROOM).properties
-                                                (StatePredicate.Builder.create())).with(ItemEntry.builder
-                                                (ModItems.SCULK_APPLE)).apply(SetCountLootFunction.builder
-                                                (UniformLootNumberProvider.create(2.0F, 5.0F))).apply
-                                                (ApplyBonusLootFunction.uniformBonusCount(Enchantments.FORTUNE)))));
 
         this.addDrop
                 (ModBlocks.WARDENS_SNACK_CLUSTER,

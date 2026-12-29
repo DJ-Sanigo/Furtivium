@@ -9,7 +9,7 @@
   "item.furtivium.sculk_doughnut": "Sculk Doughnut",
   "item.furtivium.sculk_tendril_spaghetti": "Sculk Tendril Spaghetti",
   "item.furtivium.sculkzzarella": "Sculkzzarella",
-  "item.furtivium.sculk_apple": "Sculk 'Apple'",
+  "item.furtivium.sculk_banana": "Sculk Banana",
   "item.furtivium.sculk_tendril_and_tonic": "Sculk Tendril & Tonic",
   "item.furtivium.sculk_margarita": "Sculk Margarita",
 
@@ -39,6 +39,7 @@
   "block.furtivium.sculk_spider_mushroom": "Sculk Spider Mushroom",
   "block.furtivium.sculk_fat_cap_mushroom": "Sculk Fat Cap Mushroom",
   "block.furtivium.sculk_apples_eye_mushroom": "Sculk Apples Eye Mushroom",
+  "block.furtivium.spinning_sculk_sporepuff": "Spinning Sculk Sporepuff",
 
   "block.furtivium.small_sculk_spore_shroom_cluster": "Small Sculk Spore Shroom Cluster",
   "block.furtivium.medium_sculk_spore_shroom_cluster": "Medium Sculk Spore Shroom Cluster",
@@ -75,6 +76,7 @@
   "item.furtivium.void_matter": "[1T3M.V01D_M@TT3R]",
 
   "item.furtivium.void_touched_furtivium_glaive": "[V01D_T0UCH3D_FURT1V1UM_GL@1V3]",
+  "item.furtivium.void_touched_furtivium_gladius": "[V01D_T0UCH3D_FURT1V1UM_GL@D1US]",
 
   "itemgroup.furtivium": "Furtivium"
 }

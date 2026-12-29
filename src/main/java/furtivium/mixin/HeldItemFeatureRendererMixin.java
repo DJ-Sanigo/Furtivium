@@ -1,10 +1,7 @@
 
 package furtivium.mixin;
 
-import furtivium.item.custom.FurtiviumGladiusItem;
-import furtivium.item.custom.FurtiviumGlaiveItem;
-import furtivium.item.custom.FurtiviumSpadoneitem;
-import furtivium.item.custom.VoidTouchedFurtiviumGlaiveItem;
+import furtivium.item.custom.*;
 
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.HeldItemFeatureRenderer;
@@ -33,7 +30,7 @@ public abstract class HeldItemFeatureRendererMixin {
     }
 
     private static boolean isFurtiviumGladius(ItemStack stack) {
-        return stack.getItem() instanceof FurtiviumGladiusItem;
+        return stack.getItem() instanceof FurtiviumGladiusItem || stack.getItem() instanceof VoidTouchedFurtiviumGladiusItem;
     }
 
     @Inject(

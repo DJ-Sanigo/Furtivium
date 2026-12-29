@@ -33,6 +33,10 @@ public abstract class ItemRendererMixin {
             return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_glaive_3d", "inventory"));
         }
 
+        if (stack.isOf(ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS) && renderMode != ModelTransformationMode.GUI) {
+            return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_gladius_3d", "inventory"));
+        }
+
         return value;
 
     }

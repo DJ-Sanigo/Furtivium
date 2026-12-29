@@ -15,6 +15,7 @@ public class FurtiviumBlockLayerMaps {
                 ModBlocks.SCULK_SPIDER_MUSHROOM,
                 ModBlocks.SCULK_FAT_CAP_MUSHROOM,
                 ModBlocks.SCULK_APPLES_EYE_MUSHROOM,
+                ModBlocks.SPINNING_SCULK_SPOREPUFF,
 
                 ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER,
                 ModBlocks.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER,
@@ -27,6 +28,7 @@ public class FurtiviumBlockLayerMaps {
                 ModBlocks.POTTED_SCULK_SPIDER_MUSHROOM,
                 ModBlocks.POTTED_SCULK_FAT_CAP,
                 ModBlocks.POTTED_SCULK_APPLES_EYE_MUSHROOM,
+                ModBlocks.POTTED_SPINNING_SCULK_SPOREPUFF,
 
                 ModBlocks.WARDENS_SNACK_CLUSTER
 

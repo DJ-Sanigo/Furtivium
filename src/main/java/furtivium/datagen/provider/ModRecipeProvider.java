@@ -34,6 +34,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 FabricRecipeProvider.conditionsFromItem(Items.BONE_MEAL)).criterion(FabricRecipeProvider.hasItem(ModItems.SCULK_BONE),
                 FabricRecipeProvider.conditionsFromItem(ModItems.SCULK_BONE)).offerTo(exporter);
 
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ModItems.SCULK_BANANA, 5).input(ModBlocks.SCULK_APPLES_EYE_MUSHROOM)
+                .criterion(FabricRecipeProvider.hasItem(ModItems.SCULK_BANANA), FabricRecipeProvider.conditionsFromItem(ModItems.SCULK_BANANA))
+                .criterion(FabricRecipeProvider.hasItem(ModBlocks.SCULK_APPLES_EYE_MUSHROOM), FabricRecipeProvider.conditionsFromItem(ModBlocks.SCULK_APPLES_EYE_MUSHROOM)).offerTo(exporter);
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.FURTIVIUM_CAZZO_FUCILE, 1)
                 .pattern(" B ")
                 .pattern("SWC")
@@ -389,6 +393,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.FURTIVIUM_INGOT), conditionsFromItem(ModItems.FURTIVIUM_INGOT))
                 .criterion(hasItem(ModItems.FURTIVIUM_GLAIVE), conditionsFromItem(ModItems.FURTIVIUM_GLAIVE))
                 .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_glave_recipe"));
+
+        SmithingTransformRecipeJsonBuilder.create(Ingredient.ofItems(ModItems.FURTIVIUM_INGOT), Ingredient.ofItems(ModItems.VOID_MATTER), Ingredient.ofItems(ModItems.FURTIVIUM_GLADIUS),
+                        RecipeCategory.MISC, ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS)
+                .criterion(hasItem(ModItems.VOID_MATTER), conditionsFromItem(ModItems.VOID_MATTER))
+                .criterion(hasItem(ModItems.FURTIVIUM_INGOT), conditionsFromItem(ModItems.FURTIVIUM_INGOT))
+                .criterion(hasItem(ModItems.FURTIVIUM_GLADIUS), conditionsFromItem(ModItems.FURTIVIUM_GLADIUS))
+                .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_gladius_recipe"));
 
     }
 }

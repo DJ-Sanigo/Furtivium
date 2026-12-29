@@ -30,49 +30,7 @@ public class FurtiviumGlaiveItem extends SwordItem implements TwoHandedItem {
     }
 
     @Override
-    public int getMaxUseTime(ItemStack stack) {return 200;}
+    public int getMaxUseTime(ItemStack stack) {return 2000;}
 
-    @Override
-    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (attacker instanceof PlayerEntity player && !player.getWorld().isClient) {
-
-            if (!((PlayerEntity) attacker).getItemCooldownManager().isCoolingDown(this)) {
-
-                target.addStatusEffect(new StatusEffectInstance(
-                    StatusEffects.DARKNESS,
-                    100,
-                    3
-                ));
-
-                target.addStatusEffect(new StatusEffectInstance(
-                    StatusEffects.BLINDNESS,
-                    100,
-                    3
-                ));
-
-                target.addStatusEffect(new StatusEffectInstance(
-                    StatusEffects.NAUSEA,
-                    100,
-                    3
-                ));
-
-                target.addStatusEffect(new StatusEffectInstance(
-                    StatusEffects.NIGHT_VISION,
-                    100,
-                    3
-                ));
-
-                target.addStatusEffect(new StatusEffectInstance(
-                    StatusEffects.REGENERATION,
-                    200,
-                    1
-                ));
-
-                ((PlayerEntity) attacker).getItemCooldownManager().set(this, 50);
-
-            }
-        }
-        return super.postHit(stack, target, attacker);
-    }
 }
 

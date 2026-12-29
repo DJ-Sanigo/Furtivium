@@ -27,6 +27,7 @@ public abstract class SculkBlockMixin {
                 ModBlocks.SCULK_SPIDER_MUSHROOM,
                 ModBlocks.SCULK_FAT_CAP_MUSHROOM,
                 ModBlocks.SCULK_APPLES_EYE_MUSHROOM,
+                ModBlocks.SPINNING_SCULK_SPOREPUFF,
 
                 ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER,
                 ModBlocks.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER,

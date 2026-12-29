@@ -25,6 +25,7 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> SCULK_SPIDER_PLANT_KEY = registerKey("sculk_spider_plant");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SCULK_FAT_CAP_MUSHROOM_KEY = registerKey("sculk_fat_cap_mushroom");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SCULK_APPLES_EYE_MUSHROOM_KEY = registerKey("sculk_apples_eye_mushroom");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> SPINNING_SCULK_SPOREPUFF_KEY = registerKey("spinning_sculk_sporepuff");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SMALL_SCULK_SPORE_SHROOM_CLUSTER_KEY = registerKey("small_sculk_spore_shroom_cluster");
     public static final RegistryKey<ConfiguredFeature<?, ?>> MEDIUM_SCULK_SPORE_SHROOM_CLUSTER_KEY = registerKey("medium_sculk_spore_shroom_cluster");
     public static final RegistryKey<ConfiguredFeature<?, ?>> LARGE_SCULK_SPORE_SHROOM_CLUSTER_KEY = registerKey("large_sculk_spore_shroom_cluster");
@@ -63,6 +64,10 @@ public class ModConfiguredFeatures {
                 ConfiguredFeatures.createRandomPatchFeatureConfig(Feature.SIMPLE_BLOCK,
                         new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.SCULK_APPLES_EYE_MUSHROOM
                                 .getDefaultState())), List.of(Blocks.SCULK)));
+        register(context, SPINNING_SCULK_SPOREPUFF_KEY, Feature.RANDOM_PATCH,
+                ConfiguredFeatures.createRandomPatchFeatureConfig(Feature.SIMPLE_BLOCK,
+                        new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.SPINNING_SCULK_SPOREPUFF
+                                .getDefaultState())), List.of(Blocks.SCULK)));
         register(context, SMALL_SCULK_SPORE_SHROOM_CLUSTER_KEY, Feature.RANDOM_PATCH,
                 ConfiguredFeatures.createRandomPatchFeatureConfig(Feature.SIMPLE_BLOCK,
                         new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER
@@ -81,7 +86,7 @@ public class ModConfiguredFeatures {
                                 .getDefaultState())), List.of(Blocks.SCULK)));
 
         register(context, HUGE_SCULK_FLAT_CAP_MUSHROOM_KEY, Feature.TREE, new TreeFeatureConfig.Builder(
-                BlockStateProvider.of(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_STEM),
+                BlockStateProvider.of(ModBlocks.SCULK_BONE_BLOCK),
                 new StraightTrunkPlacer(5, 4, 3),
 
                 BlockStateProvider.of(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_BLOCK),

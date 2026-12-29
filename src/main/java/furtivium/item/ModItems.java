@@ -21,8 +21,8 @@ public class ModItems {
 
     public static final Item SCULK_MARGARITA = registerItem("sculk_margarita",
             new VialOfSculkItem(new FabricItemSettings().food(ModFoodComponents.SCULK_MARGARITA).maxCount(16)));
-    public static final Item SCULK_APPLE = registerItem("sculk_apple",
-            new Item(new FabricItemSettings().food(ModFoodComponents.SCULK_APPLE)));
+    public static final Item SCULK_BANANA = registerItem("sculk_banana",
+            new Item(new FabricItemSettings().food(ModFoodComponents.SCULK_BANANA)));
     public static final Item SCULK_TENDRIL_AND_TONIC = registerItem("sculk_tendril_and_tonic",
             new VialOfSculkItem(new FabricItemSettings().food(ModFoodComponents.SCULK_TENDRIL_AND_TONIC).maxCount(16)));
     public static final Item SCULK_BONE_AND_TENDRIL_BROTH = registerItem("sculk_bone_and_tendril_broth",
@@ -67,9 +67,9 @@ public class ModItems {
 
     //everyone say that Noelle you are the best ever //Nyx is better
     public static final Item FURTIVIUM_CAZZO_FUCILE = registerItem("furtivium_cazzo_fucile", new FurtiviumCazzoFucileItem(new FabricItemSettings()));
-    public static final Item FURTIVIUM_GLADIUS = registerItem("furtivium_gladius", new FurtiviumGladiusItem(ModToolMaterial.FURTIVIUM, 0, -2f, new FabricItemSettings()));
-    public static final Item FURTIVIUM_SPADONE = registerItem("furtivium_spadone", new FurtiviumSpadoneitem(ModToolMaterial.FURTIVIUM, 2, -2.8f, new FabricItemSettings()));
-    public static final Item FURTIVIUM_GLAIVE = registerItem("furtivium_glaive", new FurtiviumGlaiveItem(ModToolMaterial.FURTIVIUM, 2, -3.2f, new FabricItemSettings()));
+    public static final Item FURTIVIUM_GLADIUS = registerItem("furtivium_gladius", new FurtiviumGladiusItem(ModToolMaterial.FURTIVIUM, 1, -2f, new FabricItemSettings()));
+    public static final Item FURTIVIUM_SPADONE = registerItem("furtivium_spadone", new FurtiviumSpadoneitem(ModToolMaterial.FURTIVIUM, 3, -2.8f, new FabricItemSettings()));
+    public static final Item FURTIVIUM_GLAIVE = registerItem("furtivium_glaive", new FurtiviumGlaiveItem(ModToolMaterial.FURTIVIUM, 3, -3.2f, new FabricItemSettings()));
 
     public static final Item PURIFIED_FURTIVIUM_CAZZO_FUCILE = registerItem("purified_furtivium_cazzo_fucile", new FurtiviumCazzoFucileItem(new FabricItemSettings().maxCount(1)));
     public static final Item PURIFIED_FURTIVIUM_GLADIUS = registerItem("purified_furtivium_gladius", new FurtiviumGladiusItem(ModToolMaterial.FURTIVIUM, 2, -2f, new FabricItemSettings().maxCount(1)));
@@ -79,7 +79,9 @@ public class ModItems {
     public static final Item VOID_MATTER = registerItem("void_matter", new Item(new FabricItemSettings()));
 
     public static final Item VOID_TOUCHED_FURTIVIUM_GLAIVE = registerItem("void_touched_furtivium_glaive",
-            new VoidTouchedFurtiviumGlaiveItem(ModToolMaterial.FURTIVIUM, 3, -2f, new FabricItemSettings()));
+            new VoidTouchedFurtiviumGlaiveItem(ModToolMaterial.FURTIVIUM, 4, -3f, new FabricItemSettings()));
+    public static final Item VOID_TOUCHED_FURTIVIUM_GLADIUS = registerItem("void_touched_furtivium_gladius",
+            new VoidTouchedFurtiviumGladiusItem(ModToolMaterial.FURTIVIUM, 2, -1.6f, new FabricItemSettings()));
 
 
     private static void addItemsToIngredientItemGroup(FabricItemGroupEntries entries) {
@@ -102,11 +104,12 @@ public class ModItems {
         entries.add(PURIFIED_FURTIVIUM_GLAIVE);
         entries.add(PURIFIED_FURTIVIUM_CAZZO_FUCILE);
         entries.add(VOID_TOUCHED_FURTIVIUM_GLAIVE);
+        entries.add(VOID_TOUCHED_FURTIVIUM_GLADIUS);
     }
 
     private static void addItemsToFoodItemGroup(FabricItemGroupEntries entries) {
         entries.add(SCULK_DOUGHNUT);
-        entries.add(SCULK_APPLE);
+        entries.add(SCULK_BANANA);
         entries.add(SCULK_LAMINGTON);
         entries.add(SCULKZZARELLA);
         entries.add(SCULK_MARGARITA);

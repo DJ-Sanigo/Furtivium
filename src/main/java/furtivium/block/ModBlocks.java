@@ -30,8 +30,10 @@ public class ModBlocks {
 
     public static final Block SCULK_FLAT_CAP_MUSHROOM = registerBlock("sculk_flat_cap_mushroom", new SculkMushroomSaplingFloraBlock(new HugeSculkFlatCapMushroomGenerator(), FabricBlockSettings.copyOf(Blocks.OAK_SAPLING).sounds(BlockSoundGroup.SCULK)));
     public static final Block POTTED_SCULK_FLAT_CAP_MUSHROOM = registerBlockWithoutItem(("potted_sculk_flat_cap_mushroom"), new FlowerPotBlock(SCULK_FLAT_CAP_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_BROWN_MUSHROOM).nonOpaque()));
-    public static final Block SCULK_FLAT_CAP_MUSHROOM_STEM = registerBlock("sculk_flat_cap_mushroom_stem", new MushroomBlock(FabricBlockSettings.copyOf(Blocks.MUSHROOM_STEM)));
     public static final Block SCULK_FLAT_CAP_MUSHROOM_BLOCK = registerBlock("sculk_flat_cap_mushroom_block", new MushroomBlock(FabricBlockSettings.copyOf(Blocks.BROWN_MUSHROOM_BLOCK)));
+
+    public static final Block SCULK_FAT_CAP_MUSHROOM = registerBlock("sculk_fat_cap_mushroom", new SculkFloraBlock(FabricBlockSettings.copyOf(Blocks.RED_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
+    public static final Block POTTED_SCULK_FAT_CAP = registerBlockWithoutItem(("potted_sculk_fat_cap"), new FlowerPotBlock(SCULK_FAT_CAP_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_RED_MUSHROOM).nonOpaque()));
 
     public static final Block SCULK_FAKE_EYE_FLOWER_MUSHROOM = registerBlock("sculk_eye_fake_flower_mushroom", new SculkFloraBlock(FabricBlockSettings.copyOf(Blocks.BROWN_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
     public static final Block POTTED_SCULK_FAKE_EYE_FLOWER_MUSHROOM = registerBlockWithoutItem(("potted_sculk_eye_fake_flower_mushroom"), new FlowerPotBlock(SCULK_FAKE_EYE_FLOWER_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_BROWN_MUSHROOM).nonOpaque()));
@@ -42,19 +44,17 @@ public class ModBlocks {
     public static final Block SCULK_SPIDER_MUSHROOM = registerBlock("sculk_spider_mushroom", new SculkBrambleBushBlock(FabricBlockSettings.copyOf(Blocks.BROWN_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
     public static final Block POTTED_SCULK_SPIDER_MUSHROOM = registerBlockWithoutItem(("potted_sculk_spider_mushroom"), new FlowerPotBlock(SCULK_SPIDER_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_BROWN_MUSHROOM).nonOpaque()));
 
-    public static final Block SCULK_FAT_CAP_MUSHROOM = registerBlock("sculk_fat_cap_mushroom", new SculkFloraBlock(FabricBlockSettings.copyOf(Blocks.RED_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
-    public static final Block POTTED_SCULK_FAT_CAP = registerBlockWithoutItem(("potted_sculk_fat_cap"), new FlowerPotBlock(SCULK_FAT_CAP_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_RED_MUSHROOM).nonOpaque()));
-
     public static final Block SCULK_APPLES_EYE_MUSHROOM = registerBlock("sculk_apples_eye_mushroom", new SculkFloraBlock(FabricBlockSettings.copyOf(Blocks.BROWN_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
     public static final Block POTTED_SCULK_APPLES_EYE_MUSHROOM = registerBlockWithoutItem(("potted_sculk_apples_eye_mushroom"), new FlowerPotBlock(SCULK_APPLES_EYE_MUSHROOM, FabricBlockSettings.copyOf(Blocks.POTTED_BROWN_MUSHROOM).nonOpaque()));
+
+    public static final Block SPINNING_SCULK_SPOREPUFF = registerBlock("spinning_sculk_sporepuff", new SculkFloraBlock(FabricBlockSettings.copyOf(Blocks.BROWN_MUSHROOM).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
+    public static final Block POTTED_SPINNING_SCULK_SPOREPUFF = registerBlockWithoutItem(("potted_sculk_spinning_sculk_sporepuff"), new FlowerPotBlock(SPINNING_SCULK_SPOREPUFF, FabricBlockSettings.copyOf(Blocks.POTTED_BROWN_MUSHROOM).nonOpaque()));
 
     public static final Block SMALL_SCULK_SPORE_SHROOM_CLUSTER = registerBlock("small_sculk_spore_shroom_cluster", new SculkSporeShroomCluster(FabricBlockSettings.copyOf(Blocks.CRIMSON_ROOTS).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
     public static final Block MEDIUM_SCULK_SPORE_SHROOM_CLUSTER = registerBlock("medium_sculk_spore_shroom_cluster", new SculkSporeShroomCluster(FabricBlockSettings.copyOf(Blocks.CRIMSON_ROOTS).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
     public static final Block LARGE_SCULK_SPORE_SHROOM_CLUSTER = registerBlock("large_sculk_spore_shroom_cluster", new SculkSporeShroomCluster(FabricBlockSettings.copyOf(Blocks.CRIMSON_ROOTS).sounds(BlockSoundGroup.SCULK).nonOpaque().noCollision()));
 
     public static final Block WARDENS_SNACK_CLUSTER = registerBlockWithoutItem("wardens_snack_cluster", new SculkBrambleBushBlock(AbstractBlock.Settings.copy(Blocks.SWEET_BERRY_BUSH).sounds(BlockSoundGroup.SCULK)));
-
-
 
     private static Block registerBlockWithoutItem(String name, Block block) {
         return Registry.register(Registries.BLOCK, Furtivium.id(name), block);

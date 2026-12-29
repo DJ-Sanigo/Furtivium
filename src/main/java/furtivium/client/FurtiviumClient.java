@@ -21,6 +21,12 @@ public class FurtiviumClient implements ClientModInitializer {
 
         FurtiviumBlockLayerMaps.init();
 
+        LungeInputClient.init();
+
+        LungeHud.init();
+
+        LungeHoverClient.init();
+
         EntityRendererRegistry.register(ModEntities.BROKEN1, Broken1Renderer::new);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BROKEN1, Broken1Model::getTexturedModelData);
     }

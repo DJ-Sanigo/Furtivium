@@ -36,7 +36,7 @@ public class ModItemGroups {
                         entries.add(ModItems.SCULK_RING_TOKEN);
 
                         entries.add(ModItems.SCULK_LAMINGTON);
-                        entries.add(ModItems.SCULK_APPLE);
+                        entries.add(ModItems.SCULK_BANANA);
                         entries.add(ModItems.SCULK_DOUGHNUT);
                         entries.add(ModItems.SCULKZZARELLA);
                         entries.add(ModItems.SCULK_BONE_AND_TENDRIL_BROTH);
@@ -65,16 +65,17 @@ public class ModItemGroups {
                         entries.add(ModItems.VOID_MATTER);
 
                         entries.add(ModItems.VOID_TOUCHED_FURTIVIUM_GLAIVE);
+                        entries.add(ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS);
 
                         entries.add(ModBlocks.SCULK_ROOTS);
                         entries.add(ModBlocks.SCULK_FLAT_CAP_MUSHROOM);
                         entries.add(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_BLOCK);
-                        entries.add(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_STEM);
                         entries.add(ModBlocks.SCULK_FAKE_EYE_FLOWER_MUSHROOM);
                         entries.add(ModBlocks.SCULK_CARNATION);
                         entries.add(ModBlocks.SCULK_SPIDER_MUSHROOM);
                         entries.add(ModBlocks.SCULK_FAT_CAP_MUSHROOM);
                         entries.add(ModBlocks.SCULK_APPLES_EYE_MUSHROOM);
+                        entries.add(ModBlocks.SPINNING_SCULK_SPOREPUFF);
 
                         entries.add(ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER);
                         entries.add(ModBlocks.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER);

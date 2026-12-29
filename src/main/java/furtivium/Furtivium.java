@@ -1,10 +1,12 @@
 package furtivium;
 
+import furtivium.combat.LungeTracker;
 import furtivium.entity.ModEntities;
 import furtivium.entity.custom.Broken1Entity;
 import furtivium.item.ModItemGroups;
 import furtivium.item.ModItems;
 import furtivium.block.ModBlocks;
+import furtivium.network.LungeInput;
 import furtivium.sound.ModSounds;
 import furtivium.util.ModLootTableModifiers;
 import furtivium.world.gen.ModWorldGeneration;
@@ -27,6 +29,10 @@ public class Furtivium implements ModInitializer {
 	public void onInitialize() {
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+
+		LungeTracker.init();
+
+		LungeInput.init();
 
 		ModItemGroups.registerItemGroups();
 

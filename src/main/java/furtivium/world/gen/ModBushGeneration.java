@@ -23,6 +23,8 @@ public class ModBushGeneration {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK, BiomeKeys.DEEP_DARK),
                 GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.SCULK_APPLES_EYE_MUSHROOM_PLACED_KEY);
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK, BiomeKeys.DEEP_DARK),
+                GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.SPINNING_SCULK_SPOREPUFF_PLACED_KEY);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK, BiomeKeys.DEEP_DARK),
                 GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.SMALL_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY);
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DEEP_DARK, BiomeKeys.DEEP_DARK),
                 GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY);

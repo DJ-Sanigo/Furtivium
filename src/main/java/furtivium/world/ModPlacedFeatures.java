@@ -23,6 +23,7 @@ public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> SCULK_SPIDER_PLANT_PLACED_KEY = registerKey("sculk_spider_plant_placed");
     public static final RegistryKey<PlacedFeature> SCULK_FAT_CAP_MUSHROOM_PLACED_KEY = registerKey("sculk_fat_cap_mushroom_placed");
     public static final RegistryKey<PlacedFeature> SCULK_APPLES_EYE_MUSHROOM_PLACED_KEY = registerKey("sculk_apples_eye_mushroom_placed");
+    public static final RegistryKey<PlacedFeature> SPINNING_SCULK_SPOREPUFF_PLACED_KEY = registerKey("spinning_sculk_sporepuff_placed");
     public static final RegistryKey<PlacedFeature> SMALL_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY = registerKey("small_sculk_spore_shroom_cluster_placed");
     public static final RegistryKey<PlacedFeature> MEDIUM_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY = registerKey("medium_sculk_spore_shroom_cluster_placed");
     public static final RegistryKey<PlacedFeature> LARGE_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY = registerKey("large_sculk_spore_shroom_cluster_placed");
@@ -45,6 +46,8 @@ public class ModPlacedFeatures {
         register(context, SCULK_FAT_CAP_MUSHROOM_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SCULK_FAT_CAP_MUSHROOM_KEY),
                 RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP, BiomePlacementModifier.of());
         register(context, SCULK_APPLES_EYE_MUSHROOM_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SCULK_APPLES_EYE_MUSHROOM_KEY),
+                RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP, BiomePlacementModifier.of());
+        register(context, SPINNING_SCULK_SPOREPUFF_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SPINNING_SCULK_SPOREPUFF_KEY),
                 RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP, BiomePlacementModifier.of());
         register(context, SMALL_SCULK_SPORE_SHROOM_CLUSTER_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SMALL_SCULK_SPORE_SHROOM_CLUSTER_KEY),
                 RarityFilterPlacementModifier.of(2), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP, BiomePlacementModifier.of());

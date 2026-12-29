@@ -27,13 +27,12 @@ public class ModModelProvider extends FabricModelProvider {
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_FLAT_CAP_MUSHROOM, ModBlocks.POTTED_SCULK_FLAT_CAP_MUSHROOM, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerSimpleCubeAll(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_BLOCK);
 
-        blockGen.registerSingleton(ModBlocks.SCULK_FLAT_CAP_MUSHROOM_STEM, TexturedModel.CUBE_COLUMN);
-
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_FAKE_EYE_FLOWER_MUSHROOM, ModBlocks.POTTED_SCULK_FAKE_EYE_FLOWER_MUSHROOM, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_CARNATION, ModBlocks.POTTED_SCULK_CARNATION, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_SPIDER_MUSHROOM, ModBlocks.POTTED_SCULK_SPIDER_MUSHROOM, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_FAT_CAP_MUSHROOM, ModBlocks.POTTED_SCULK_FAT_CAP, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerFlowerPotPlant(ModBlocks.SCULK_APPLES_EYE_MUSHROOM, ModBlocks.POTTED_SCULK_APPLES_EYE_MUSHROOM, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockGen.registerFlowerPotPlant(ModBlocks.SPINNING_SCULK_SPOREPUFF, ModBlocks.POTTED_SPINNING_SCULK_SPOREPUFF, BlockStateModelGenerator.TintType.NOT_TINTED);
 
         blockGen.registerTintableCross(ModBlocks.SMALL_SCULK_SPORE_SHROOM_CLUSTER, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockGen.registerTintableCross(ModBlocks.MEDIUM_SCULK_SPORE_SHROOM_CLUSTER, BlockStateModelGenerator.TintType.NOT_TINTED);
@@ -67,7 +66,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.SCULK_LAMINGTON, Models.GENERATED);
         itemModelGenerator.register(ModItems.SCULK_DOUGHNUT, Models.GENERATED);
         itemModelGenerator.register(ModItems.SCULK_ROOT_GNOCCHI, Models.GENERATED);
-        itemModelGenerator.register(ModItems.SCULK_APPLE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.SCULK_BANANA, Models.GENERATED);
         itemModelGenerator.register(ModItems.SCULKZZARELLA, Models.GENERATED);
         itemModelGenerator.register(ModItems.SCULK_TENDRIL_SPAGHETTI, Models.GENERATED);
         itemModelGenerator.register(ModItems.SCULK_MARGARITA, Models.GENERATED);
