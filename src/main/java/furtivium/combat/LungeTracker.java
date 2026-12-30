@@ -3,6 +3,7 @@ package furtivium.combat;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -21,8 +22,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** Applies a lunge's damage to everything the player passes through (each target once per lunge). */
+/**
+ * Runs a lunge after release: keeps the dash going (if the weapon sustains it), leaves the trail, and
+ * damages everything the player passes through, each target once per lunge.
+ */
 public final class LungeTracker {
+
+    /** On the last sustained tick the dash is slowed to this fraction, so you stop instead of sliding. */
+    private static final double SUSTAIN_END_DAMPING = 0.35;
 
     private static final class Lunge {
         final RegistryKey<World> dimension;
@@ -31,16 +38,27 @@ public final class LungeTracker {
         final boolean perfect;
         final float perfectHeal;
         final Vec3d reach;
+        final Vec3d dashVelocity;
+        final boolean sonicTrail;
+        final boolean enderTrail;
+        int sustainLeft;
+        Vec3d lastPos;
         final Set<UUID> alreadyHit = new HashSet<>();
 
-        Lunge(RegistryKey<World> dimension, long endTick, float damage, boolean perfect,
-              float perfectHeal, Vec3d reach) {
+        Lunge(RegistryKey<World> dimension, long endTick, float damage, boolean perfect, float perfectHeal,
+              Vec3d reach, Vec3d dashVelocity, int sustainTicks, boolean sonicTrail, boolean enderTrail,
+              Vec3d startPos) {
             this.dimension = dimension;
             this.endTick = endTick;
             this.damage = damage;
             this.perfect = perfect;
             this.perfectHeal = perfectHeal;
             this.reach = reach;
+            this.dashVelocity = dashVelocity;
+            this.sustainLeft = sustainTicks;
+            this.sonicTrail = sonicTrail;
+            this.enderTrail = enderTrail;
+            this.lastPos = startPos;
         }
     }
 
@@ -53,12 +71,19 @@ public final class LungeTracker {
         ServerTickEvents.END_WORLD_TICK.register(LungeTracker::tick);
     }
 
-    /** reach = horizontal direction of the stab (used for the hitbox and knockback). */
+    /**
+     * reach = direction of the stab (used for knockback and a little extra hitbox reach).
+     * dashVelocity = full velocity of the dash (ZERO for a stationary stab).
+     * sustainTicks = how many ticks to hold dashVelocity (0 = just the initial burst).
+     * sonicTrail / enderTrail = which particle trails to leave along the path.
+     */
     public static void start(ServerPlayerEntity player, int durationTicks, float damage, boolean perfect,
-                             float perfectHeal, Vec3d reach) {
+                             float perfectHeal, Vec3d reach, Vec3d dashVelocity, int sustainTicks,
+                             boolean sonicTrail, boolean enderTrail) {
         ServerWorld world = player.getServerWorld();
-        LUNGES.put(player.getUuid(),
-                new Lunge(world.getRegistryKey(), world.getTime() + durationTicks, damage, perfect, perfectHeal, reach));
+        LUNGES.put(player.getUuid(), new Lunge(world.getRegistryKey(), world.getTime() + durationTicks,
+                damage, perfect, perfectHeal, reach, dashVelocity, sustainTicks, sonicTrail, enderTrail,
+                player.getPos()));
     }
 
     private static void tick(ServerWorld world) {
@@ -77,8 +102,29 @@ public final class LungeTracker {
                 continue;
             }
 
-            // Hitbox: the player's box, stretched ahead along the stab and a bit wider
-            Box box = player.getBoundingBox().stretch(lunge.reach.multiply(1.5)).expand(0.6, 0.3, 0.6);
+            // Keep the dash going at full speed, then ease off on the last tick
+            if (lunge.sustainLeft > 0 && player instanceof ServerPlayerEntity serverPlayer) {
+                lunge.sustainLeft--;
+                double factor = lunge.sustainLeft == 0 ? SUSTAIN_END_DAMPING : 1.0;
+                Vec3d v = lunge.dashVelocity;
+
+                serverPlayer.setVelocity(v.x * factor, v.y * factor, v.z * factor);
+                serverPlayer.velocityModified = true;
+                serverPlayer.fallDistance = 0.0F;
+                serverPlayer.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(serverPlayer));
+            }
+
+            // Everything the player passed through since the last tick, so a fast dash can't skip enemies
+            Vec3d now = player.getPos();
+            Box current = player.getBoundingBox();
+            Box previous = current.offset(lunge.lastPos.subtract(now));
+
+            if (lunge.sonicTrail || lunge.enderTrail) {
+                LungeEffects.trail(world, player, lunge.lastPos, now, lunge.sonicTrail, lunge.enderTrail);
+            }
+            lunge.lastPos = now;
+
+            Box box = current.union(previous).stretch(lunge.reach).expand(0.6, 0.3, 0.6);
 
             List<LivingEntity> targets = world.getEntitiesByClass(LivingEntity.class, box,
                     e -> e != player && e.isAlive() && !lunge.alreadyHit.contains(e.getUuid()));

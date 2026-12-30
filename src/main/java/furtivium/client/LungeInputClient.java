@@ -25,6 +25,8 @@ public final class LungeInputClient {
             PacketByteBuf buf = PacketByteBufs.create();
             buf.writeFloat(player.input.movementForward);
             buf.writeFloat(player.input.movementSideways);
+            buf.writeBoolean(player.input.jumping);
+            buf.writeBoolean(player.input.sneaking);
             ClientPlayNetworking.send(LungeInput.ID, buf);
         });
     }

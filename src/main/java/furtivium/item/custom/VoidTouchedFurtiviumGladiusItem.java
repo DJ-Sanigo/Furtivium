@@ -24,6 +24,12 @@ public class VoidTouchedFurtiviumGladiusItem extends LungeWeaponItem {
             .hoverMaxTicks(75)
             .lungeSpeed(1.75)
             .lungeTicks(15)
+            .sustainTicks(10)
+            .freeAim(true)
+            // Cosmetic
+            .enderTrail(true)
+            .startBurst(true)
+            .sonicTrail(true)
             .build();
 
     public VoidTouchedFurtiviumGladiusItem(ToolMaterial material, int attackDamage, float attackSpeed, Settings settings) {

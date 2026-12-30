@@ -24,6 +24,12 @@ public class FurtiviumGladiusItem extends LungeWeaponItem {
             .hoverMaxTicks(30)
             .lungeSpeed(1.5)
             .lungeTicks(10)
+            .freeAim(true)
+            .sustainTicks(5)
+            // Cosmetic
+            .sonicTrail(true)
+            .startBurst(true)
+            .enderTrail(false)
             .build();
 
     public FurtiviumGladiusItem(ToolMaterial material, int attackDamage, float attackSpeed, Settings settings) {

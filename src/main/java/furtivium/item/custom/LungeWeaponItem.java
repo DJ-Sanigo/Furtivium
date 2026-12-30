@@ -1,5 +1,6 @@
 package furtivium.item.custom;
 
+import furtivium.combat.LungeEffects;
 import furtivium.combat.LungeTracker;
 import furtivium.network.LungeInput;
 import net.minecraft.client.item.TooltipContext;
@@ -151,15 +152,24 @@ public class LungeWeaponItem extends SwordItem {
                 ? stats.perfectDamage()
                 : MathHelper.lerp(progress, stats.baseDamage(), stats.maxDamage());
 
-        // Direction held on the keyboard; zero means stand still and stab ahead
-        Vec3d direction = LungeInput.takeWorldDirection(player);
+        // Direction held on the keyboard: WASD relative to where you face (following your pitch when
+        // freeAim is on), jump = up, sneak = down. No input at all means stand still and stab ahead.
+        Vec3d direction = LungeInput.takeDirection(player, stats.freeAim());
         Vec3d reach;
+        Vec3d dashVelocity = Vec3d.ZERO;
+        int sustain = 0;
 
         if (direction.lengthSquared() > 1.0E-4) {
             reach = direction;
-            player.setVelocity(direction.x * stats.lungeSpeed(),
-                    player.isOnGround() ? 0.2 : player.getVelocity().y,
-                    direction.z * stats.lungeSpeed());
+            dashVelocity = direction.multiply(stats.lungeSpeed());
+            sustain = stats.sustainTicks();
+
+            double vy = dashVelocity.y;
+            if (sustain == 0 && player.isOnGround() && vy < 0.2) {
+                vy = 0.2; // small hop so ground friction doesn't eat a one-burst dash
+            }
+
+            player.setVelocity(dashVelocity.x, vy, dashVelocity.z);
             player.velocityModified = true;
             player.fallDistance = 0.0F;
             player.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(player));
@@ -168,7 +178,9 @@ public class LungeWeaponItem extends SwordItem {
             reach = new Vec3d(look.x, 0.0, look.z).normalize();
         }
 
-        LungeTracker.start(player, stats.lungeTicks(), damage, perfect, stats.perfectHeal(), reach);
+        LungeTracker.start(player, stats.lungeTicks(), damage, perfect, stats.perfectHeal(),
+                reach, dashVelocity, sustain, stats.sonicTrail(), stats.enderTrail());
+        LungeEffects.release((ServerWorld) world, player, reach, perfect, stats.startBurst());
         updateChain(stack, player, world.getTime());
 
         world.playSound(null, player.getX(), player.getY(), player.getZ(),

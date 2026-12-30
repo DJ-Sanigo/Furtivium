@@ -22,9 +22,14 @@ public record LungeStats(
         float perfectDamage,
         float perfectHeal,      // health restored on a perfect hit
         // --- Movement ---
-        double lungeSpeed,
+        double lungeSpeed,      // blocks per tick
         int lungeTicks,         // how long the lunge can hit things
-        int hoverMaxTicks       // how long you can float while charging mid-air
+        int sustainTicks,       // 0 = one burst that friction slows; >0 = hold full speed for this many ticks
+        int hoverMaxTicks,      // how long you can float while charging mid-air
+        boolean freeAim,        // true: forward follows where you look (up and down too); false: flat only
+        boolean sonicTrail,     // leave a trail of Warden sonic boom particles along the dash
+        boolean enderTrail,     // also leave a trail of ender (portal) particles
+        boolean startBurst      // dense particle burst at the moment you release
 ) {
 
     /** The original rapier's numbers. */
@@ -48,7 +53,12 @@ public record LungeStats(
         private float perfectHeal = 4.0F;
         private double lungeSpeed = 1.6;
         private int lungeTicks = 6;
+        private int sustainTicks = 0;
         private int hoverMaxTicks = 50;
+        private boolean freeAim = true;
+        private boolean sonicTrail = true;
+        private boolean enderTrail = false;
+        private boolean startBurst = true;
 
         public Builder maxLunges(int v) { this.maxLunges = v; return this; }
         public Builder chainWindowTicks(int v) { this.chainWindowTicks = v; return this; }
@@ -63,7 +73,12 @@ public record LungeStats(
         public Builder perfectHeal(float v) { this.perfectHeal = v; return this; }
         public Builder lungeSpeed(double v) { this.lungeSpeed = v; return this; }
         public Builder lungeTicks(int v) { this.lungeTicks = v; return this; }
+        public Builder sustainTicks(int v) { this.sustainTicks = v; return this; }
         public Builder hoverMaxTicks(int v) { this.hoverMaxTicks = v; return this; }
+        public Builder freeAim(boolean v) { this.freeAim = v; return this; }
+        public Builder sonicTrail(boolean v) { this.sonicTrail = v; return this; }
+        public Builder enderTrail(boolean v) { this.enderTrail = v; return this; }
+        public Builder startBurst(boolean v) { this.startBurst = v; return this; }
 
         public LungeStats build() {
             if (maxLunges < 1) {
@@ -73,14 +88,21 @@ public record LungeStats(
                 throw new IllegalArgumentException(
                         "Hold timing must satisfy minHold <= perfectStart <= perfectEnd < maxHold");
             }
+            if (sustainTicks < 0) {
+                throw new IllegalArgumentException("sustainTicks can't be negative");
+            }
 
             // Vanilla kicks players for "flying" after ~80 ticks of floating on servers with flight off
             int safeHover = Math.min(hoverMaxTicks, 70);
 
+            // The lunge has to stay active at least as long as the dash is being sustained
+            int activeTicks = Math.max(lungeTicks, sustainTicks);
+
             return new LungeStats(maxLunges, chainWindowTicks, cooldownTicks,
                     minHold, perfectStart, perfectEnd, maxHold,
                     baseDamage, maxDamage, perfectDamage, perfectHeal,
-                    lungeSpeed, lungeTicks, safeHover);
+                    lungeSpeed, activeTicks, sustainTicks, safeHover, freeAim, sonicTrail,
+                    enderTrail, startBurst);
         }
     }
 }
