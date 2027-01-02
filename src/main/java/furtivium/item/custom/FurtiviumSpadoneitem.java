@@ -24,6 +24,14 @@ public class FurtiviumSpadoneitem extends SwordItem implements TwoHandedItem {
     /** Cooldown applied when the block starts. A successful parry refunds it. */
     public static final int PARRY_COOLDOWN = 30;
 
+    // Parry rewards
+    /** Melee damage sent back at the attacker, as a multiple of the damage you would have taken (2.0 = double). */
+    public static final float REFLECT_DAMAGE_MULTIPLIER = 1.5F;
+    /** Health restored on ANY successful parry, melee or projectile (half-hearts: 4 = 2 hearts). */
+    public static final float PARRY_HEAL = 4.0F;
+    /** How long a melee parry stuns the attacker (20 ticks = 1 second). */
+    public static final int STUN_TICKS = 40;
+
     public FurtiviumSpadoneitem(ModToolMaterial material, int attackDamage, float attackSpeed, FabricItemSettings settings) {
         super(material, attackDamage, attackSpeed, settings);
     }

@@ -2,6 +2,8 @@ package furtivium.mixin;
 
 import furtivium.combat.ParryEffects;
 import furtivium.combat.ParryLogic;
+import furtivium.combat.ParryWeapons;
+import furtivium.combat.StunTracker;
 import furtivium.item.custom.FurtiviumGlaiveItem;
 import furtivium.item.custom.VoidTouchedFurtiviumGlaiveItem;
 import net.minecraft.entity.LivingEntity;
@@ -90,7 +92,10 @@ public abstract class LivingEntityMixin {
             return;
         }
 
-        // Validates the window, ends the block, refunds cooldown, plays effects
+        // Remember which weapon is parrying: a successful parry ends the block and clears the active item
+        Item parryWeapon = player.getActiveItem().getItem();
+
+        // Validates the window, ends the block, refunds cooldown, heals, plays effects
         if (!ParryLogic.tryConsumeParry(player)) {
             return;
         }
@@ -99,7 +104,12 @@ public abstract class LivingEntityMixin {
         LivingEntity attacker = ParryEffects.getAttacker(source);
         if (attacker != null && !(source.getSource() instanceof ProjectileEntity)) {
             float wouldHaveTaken = ParryLogic.wouldHaveTaken(player, source, amount);
-            ParryLogic.reflectDamage(player, attacker, ParryEffects.calculateReflectedDamage(wouldHaveTaken));
+            ParryLogic.reflectDamage(player, attacker, ParryEffects.calculateReflectedDamage(parryWeapon, wouldHaveTaken));
+
+            // Melee parry: stun whoever swung, if they survived the reflected hit
+            if (attacker.isAlive()) {
+                StunTracker.stun(attacker, ParryWeapons.stunTicks(parryWeapon));
+            }
         }
 
         // Completely cancel the incoming damage

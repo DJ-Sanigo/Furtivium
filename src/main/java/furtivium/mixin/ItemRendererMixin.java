@@ -29,13 +29,17 @@ public abstract class ItemRendererMixin {
         if (stack.isOf(ModItems.FURTIVIUM_CAZZO_FUCILE) && renderMode != ModelTransformationMode.GUI) {
             return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "furtivium_cazzo_fucile_3d", "inventory"));
         }
+
+        if (stack.isOf(ModItems.VOID_TOUCHED_FURTIVIUM_SPADONE) && renderMode != ModelTransformationMode.GUI) {
+            return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_spadone_3d", "inventory"));
+        }
+        if (stack.isOf(ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS) && renderMode != ModelTransformationMode.GUI) {
+            return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_gladius_3d", "inventory"));
+        }
         if (stack.isOf(ModItems.VOID_TOUCHED_FURTIVIUM_GLAIVE) && renderMode != ModelTransformationMode.GUI) {
             return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_glaive_3d", "inventory"));
         }
 
-        if (stack.isOf(ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS) && renderMode != ModelTransformationMode.GUI) {
-            return ((ItemRendererAccessor) this).mccourse$getModels().getModelManager().getModel(new ModelIdentifier(Furtivium.MOD_ID, "void_touched_furtivium_gladius_3d", "inventory"));
-        }
 
         return value;
 

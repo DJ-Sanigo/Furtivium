@@ -82,6 +82,8 @@ public class ModItems {
             new VoidTouchedFurtiviumGlaiveItem(ModToolMaterial.FURTIVIUM, 4, -3f, new FabricItemSettings()));
     public static final Item VOID_TOUCHED_FURTIVIUM_GLADIUS = registerItem("void_touched_furtivium_gladius",
             new VoidTouchedFurtiviumGladiusItem(ModToolMaterial.FURTIVIUM, 2, -1.6f, new FabricItemSettings()));
+    public static final Item VOID_TOUCHED_FURTIVIUM_SPADONE = registerItem("void_touched_furtivium_spadone",
+            new VoidTouchedFurtiviumSpadoneitem(ModToolMaterial.FURTIVIUM, 4, -2.4f, new FabricItemSettings()));
 
 
     private static void addItemsToIngredientItemGroup(FabricItemGroupEntries entries) {
@@ -105,6 +107,7 @@ public class ModItems {
         entries.add(PURIFIED_FURTIVIUM_CAZZO_FUCILE);
         entries.add(VOID_TOUCHED_FURTIVIUM_GLAIVE);
         entries.add(VOID_TOUCHED_FURTIVIUM_GLADIUS);
+        entries.add(VOID_TOUCHED_FURTIVIUM_SPADONE);
     }
 
     private static void addItemsToFoodItemGroup(FabricItemGroupEntries entries) {

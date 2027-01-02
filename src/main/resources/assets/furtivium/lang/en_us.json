@@ -76,7 +76,8 @@
   "item.furtivium.void_matter": "[1T3M.V01D_M@TT3R]",
 
   "item.furtivium.void_touched_furtivium_glaive": "[V01D_T0UCH3D_FURT1V1UM_GL@1V3]",
-  "item.furtivium.void_touched_furtivium_gladius": "[V01D_T0UCH3D_FURT1V1UM_GL@D1US]",
+  "item.furtivium.void_touched_furtivium_gladius": "[V01D_T0UCH3D_FURT1V1UM_GL@D1U$]",
+  "item.furtivium.void_touched_furtivium_spadone": "[V01D_T0UCH3D_FURT1V1UM_$P@D0N3]",
 
   "itemgroup.furtivium": "Furtivium"
 }

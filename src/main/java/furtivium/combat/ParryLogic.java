@@ -1,6 +1,6 @@
 package furtivium.combat;
 
-import furtivium.item.custom.FurtiviumSpadoneitem;
+import furtivium.network.ParryNetworking;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.DamageUtil;
 import net.minecraft.entity.LivingEntity;
@@ -24,7 +24,7 @@ public final class ParryLogic {
 
     /**
      * Returns true if the player is inside a valid parry window, and consumes it:
-     * ends the block, refunds the cooldown and plays the effects.
+     * ends the block, refunds the cooldown, heals the player and plays the effects.
      * Server side only.
      */
     public static boolean tryConsumeParry(PlayerEntity player) {
@@ -33,12 +33,12 @@ public final class ParryLogic {
         }
 
         ItemStack stack = player.getActiveItem();
-        if (!(stack.getItem() instanceof FurtiviumSpadoneitem)) {
+        if (!ParryWeapons.is(stack.getItem())) {
             return false;
         }
 
         int elapsed = stack.getMaxUseTime() - player.getItemUseTimeLeft();
-        if (elapsed < 0 || elapsed > FurtiviumSpadoneitem.PARRY_WINDOW) {
+        if (elapsed < 0 || elapsed > ParryWeapons.window(stack.getItem())) {
             return false;
         }
 
@@ -48,6 +48,12 @@ public final class ParryLogic {
 
         ParryEffects.spawnParryParticles(player);
         ParryEffects.playParrySound(player);
+
+        // Heal on ANY successful parry (melee or projectile), and report it to the HUD
+        float healthBefore = player.getHealth();
+        player.heal(ParryWeapons.heal(stack.getItem()));
+        ParryNetworking.sendSuccess(player, player.getHealth() - healthBefore);
+
         return true;
     }
 

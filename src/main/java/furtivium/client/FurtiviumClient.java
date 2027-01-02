@@ -2,6 +2,9 @@ package furtivium.client;
 
 import furtivium.block.ModBlocks;
 
+import furtivium.client.pose.HandPose;
+import furtivium.client.pose.HandPoses;
+import furtivium.client.pose.PoseCommand;
 import furtivium.client.rendering.FurtiviumBlockLayerMaps;
 import furtivium.entity.ModEntities;
 import furtivium.entity.client.Broken1Model;
@@ -26,6 +29,10 @@ public class FurtiviumClient implements ClientModInitializer {
         LungeHud.init();
 
         LungeHoverClient.init();
+
+        ParryHud.init();
+
+        PoseCommand.init();
 
         EntityRendererRegistry.register(ModEntities.BROKEN1, Broken1Renderer::new);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BROKEN1, Broken1Model::getTexturedModelData);

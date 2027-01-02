@@ -1,6 +1,7 @@
 package furtivium;
 
 import furtivium.combat.LungeTracker;
+import furtivium.combat.StunTracker;
 import furtivium.entity.ModEntities;
 import furtivium.entity.custom.Broken1Entity;
 import furtivium.item.ModItemGroups;
@@ -33,6 +34,8 @@ public class Furtivium implements ModInitializer {
 		LungeTracker.init();
 
 		LungeInput.init();
+
+		StunTracker.init();
 
 		ModItemGroups.registerItemGroups();
 

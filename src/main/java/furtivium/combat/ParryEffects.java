@@ -3,17 +3,19 @@ package furtivium.combat;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.item.Item;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 
+/**
+ * Parry visuals and shared helpers. The per-weapon numbers (reflect multiplier, heal, stun length,
+ * window, cooldown) live on the weapon classes and are looked up through ParryWeapons.
+ */
 public class ParryEffects {
 
-    // Damage reflection configuration
-    public static final float REFLECT_DAMAGE_MULTIPLIER = 2.0F;
-
-    // Projectile reflection configuration
+    // Projectile reflection configuration (shared by every parry weapon)
     /** Reflected projectiles fly at least this fast... */
     public static final double PROJECTILE_MIN_SPEED = 1.0;
     /** ...and are multiplied by this, so parried shots come back a bit harder. */
@@ -30,9 +32,9 @@ public class ParryEffects {
         return null;
     }
 
-    // Calculate the reflected damage amount
-    public static float calculateReflectedDamage(float incomingDamage) {
-        return incomingDamage * REFLECT_DAMAGE_MULTIPLIER;
+    /** The damage sent back at the attacker, using the parrying weapon's own multiplier. */
+    public static float calculateReflectedDamage(Item weapon, float incomingDamage) {
+        return incomingDamage * ParryWeapons.reflectMultiplier(weapon);
     }
 
     public static void spawnParryParticles(LivingEntity player) {

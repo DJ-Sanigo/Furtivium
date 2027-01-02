@@ -387,12 +387,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.TRIDENT), conditionsFromItem(Items.TRIDENT))
                 .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "furtivium_glave_recipe"));
 
-        SmithingTransformRecipeJsonBuilder.create(Ingredient.ofItems(ModItems.FURTIVIUM_INGOT), Ingredient.ofItems(ModItems.VOID_MATTER), Ingredient.ofItems(ModItems.FURTIVIUM_GLAIVE),
-                        RecipeCategory.MISC, ModItems.VOID_TOUCHED_FURTIVIUM_GLAIVE)
+        SmithingTransformRecipeJsonBuilder.create(Ingredient.ofItems(ModItems.FURTIVIUM_INGOT), Ingredient.ofItems(ModItems.VOID_MATTER), Ingredient.ofItems(ModItems.FURTIVIUM_SPADONE),
+                        RecipeCategory.MISC, ModItems.VOID_TOUCHED_FURTIVIUM_SPADONE)
                 .criterion(hasItem(ModItems.VOID_MATTER), conditionsFromItem(ModItems.VOID_MATTER))
                 .criterion(hasItem(ModItems.FURTIVIUM_INGOT), conditionsFromItem(ModItems.FURTIVIUM_INGOT))
-                .criterion(hasItem(ModItems.FURTIVIUM_GLAIVE), conditionsFromItem(ModItems.FURTIVIUM_GLAIVE))
-                .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_glave_recipe"));
+                .criterion(hasItem(ModItems.FURTIVIUM_SPADONE), conditionsFromItem(ModItems.FURTIVIUM_SPADONE))
+                .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_spadone_recipe"));
 
         SmithingTransformRecipeJsonBuilder.create(Ingredient.ofItems(ModItems.FURTIVIUM_INGOT), Ingredient.ofItems(ModItems.VOID_MATTER), Ingredient.ofItems(ModItems.FURTIVIUM_GLADIUS),
                         RecipeCategory.MISC, ModItems.VOID_TOUCHED_FURTIVIUM_GLADIUS)
@@ -400,6 +400,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.FURTIVIUM_INGOT), conditionsFromItem(ModItems.FURTIVIUM_INGOT))
                 .criterion(hasItem(ModItems.FURTIVIUM_GLADIUS), conditionsFromItem(ModItems.FURTIVIUM_GLADIUS))
                 .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_gladius_recipe"));
+
+        SmithingTransformRecipeJsonBuilder.create(Ingredient.ofItems(ModItems.FURTIVIUM_INGOT), Ingredient.ofItems(ModItems.VOID_MATTER), Ingredient.ofItems(ModItems.FURTIVIUM_GLAIVE),
+                        RecipeCategory.MISC, ModItems.VOID_TOUCHED_FURTIVIUM_GLAIVE)
+                .criterion(hasItem(ModItems.VOID_MATTER), conditionsFromItem(ModItems.VOID_MATTER))
+                .criterion(hasItem(ModItems.FURTIVIUM_INGOT), conditionsFromItem(ModItems.FURTIVIUM_INGOT))
+                .criterion(hasItem(ModItems.FURTIVIUM_GLAIVE), conditionsFromItem(ModItems.FURTIVIUM_GLAIVE))
+                .offerTo(exporter, new Identifier(Furtivium.MOD_ID, "void_touched_furtivium_glave_recipe"));
 
     }
 }
